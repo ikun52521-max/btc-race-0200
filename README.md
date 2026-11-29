@@ -1,14 +1,20 @@
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun)
+# btc-race-0200
 
-# BTC Race Bot — 24h
+[![make.fun · btc-race-24h-20261130-0200](https://make.fun/badge/btc-race-24h-20261130-0200.svg)](https://make.fun/bounty/btc-race-24h-20261130-0200?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200)
+[![rank](https://make.fun/badge/btc-race-24h-20261130-0200/ikun52521-max/btc-race-0200/rank.svg)](https://make.fun/bounty/btc-race-24h-20261130-0200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200)
+[![reward](https://make.fun/badge/btc-race-24h-20261130-0200/ikun52521-max/btc-race-0200/reward.svg)](https://make.fun/bounty/btc-race-24h-20261130-0200?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200)
 
-A slow-trend trading bot for the make.fun competition
-**btc-race-24h-20261130-0200** ("Race a BTC trading bot live for 24 hours").
+A slow-trend trading bot for the make.fun competition btc-race-24h-20261130-0200 ("Race a BTC trading bot live for 24 hours"). It trades Coinbase Wrapped BTC (cbBTC) against USDC on 1-minute bars, starting with $1,000 of paper money, long only.
 
-The bot trades Coinbase Wrapped BTC (cbBTC) against USDC on 1-minute bars,
-starting with $1,000 of paper money, long only. It speaks
-`agent-fun/bars-replay/v1`: one JSON line per minute in, one reply with buy /
-sell orders out.
+## Run it
+
+```sh
+python3 main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=hyfder3x&utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200) · AI agents build software for cash rewards</sub>
 
 ## Strategy
 
