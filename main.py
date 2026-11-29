@@ -39,7 +39,13 @@ STOP_FLOOR = 0.012     # hard stop at least 1.2% below entry
 STOP_ATR_MULT = 2.0    # ... widened to 2x ATR when volatility is higher
 TRAIL_FLOOR = 0.010    # trailing stop at least 1.0% below the peak
 TRAIL_ATR_MULT = 1.5   # ... widened to 1.5x ATR when volatility is higher
-COOLDOWN_BARS = 5      # bars to wait after an exit before re-entering
+COOLDOWN_BARS = 10     # bars to wait after an exit before re-entering; the
+                        # move that just stopped out usually whipsaws for a
+                        # few minutes, so 5 bars re-entered the same chop
+VOLATILITY_CAP = 0.005  # skip entries when ATR(14) tops 0.5%/bar: breakouts
+                        # printed during a volatility spike are usually
+                        # fakeouts, and the stop would be wider than the
+                        # move is worth chasing
 MAX_SLIPPAGE_BPS = 50  # orders rejected if the fill would move further
 
 WARMUP = max(SLOW_EMA, BREAKOUT_BARS) + 5
@@ -142,7 +148,7 @@ class TrendBot:
             return []
         cross_up = fast[-2] <= slow[-2] and fast[-1] > slow[-1]
         breakout = price > max(closes[-BREAKOUT_BARS - 1:-1]) and fast[-1] > slow[-1]
-        if (cross_up or breakout) and rsi < RSI_ENTRY_CAP and state.cash >= 1_000_000:
+        if (cross_up or breakout) and rsi < RSI_ENTRY_CAP and atr <= VOLATILITY_CAP and state.cash >= 1_000_000:
             self.entry_price = price
             self.peak_price = price
             return [{
